@@ -1,70 +1,57 @@
-# Getting Started with Create React App
+# NoSQL Blog App — Backend (Flask + MongoDB)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is a minimal backend for a blogging application using Flask, MongoDB and PyMongo.
 
-## Available Scripts
+## Features
+- CRUD endpoints for blog posts
+- Basic validation
+- Pagination support for listing posts
+- Health check endpoint
 
-In the project directory, you can run:
+## Files
+- `app.py` — Flask application and routes
+- `requirements.txt` — Python package dependencies
+- `.env.example` — example environment variables
 
-### `npm start`
+## Quick start (Windows PowerShell)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Create and activate a virtual environment:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-### `npm test`
+2. Install dependencies:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```powershell
+pip install -r requirements.txt
+```
 
-### `npm run build`
+3. Copy `.env.example` to `.env` and update `MONGO_URI` if needed.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```powershell
+copy .env.example .env
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+4. Run the app:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```powershell
+python app.py
+```
 
-### `npm run eject`
+The API will be available at `http://localhost:5000/api` by default.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Endpoints
+- POST /api/blogs — create a new blog
+- GET /api/blogs — list blogs (query params: author, tag, page, per_page)
+- GET /api/blogs/<id> — get a single blog
+- PUT /api/blogs/<id> — update a blog
+- DELETE /api/blogs/<id> — delete a blog
+- GET /api/health — health check
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Notes & Next Steps
+- Consider adding authentication/authorization
+- Add unit/integration tests (pytest)
+- Add Dockerfile and docker-compose for local MongoDB + app
+- Build the React frontend and connect to these endpoints
